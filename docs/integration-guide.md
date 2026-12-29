@@ -184,7 +184,7 @@ const result = await llm.complete({
 | `LLM_PROXY_TOKEN_DB_PATH` | — | Absolute path override for the token-usage SQLite DB |
 | `HEALTH_COORDINATOR_URL` | `http://127.0.0.1:3034` | Wrapper-only — single source of truth for network location |
 | `LLM_VPN_PROBE_HOST` | — | Hostname for DNS-based VPN detection |
-| `CLAUDE_CLI_PATH` | `/opt/homebrew/bin/claude` | Path to the `claude` CLI binary |
+| `CLAUDE_CLI_PATH` | looked up: `/opt/homebrew/bin`, `~/.local/bin`, `/usr/local/bin`, then `PATH` | Path to the `claude` CLI binary |
 | `HTTPS_PROXY` | — | Corporate proxy URL for outbound HTTPS |
 | `GROQ_API_KEY` | — | Groq API key |
 | `OPENAI_API_KEY` | — | OpenAI API key |

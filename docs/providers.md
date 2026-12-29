@@ -104,7 +104,7 @@ Output is JSON with `result`, `usage`, `modelUsage`, `is_error` fields.
 
 - **Host-only:** The CLI requires access to the macOS keychain for auth. In Docker, requests route through the proxy bridge.
 - **Concurrency:** Each call spawns a subprocess. Typical latency is 10-15s (CLI startup overhead), with the API call itself taking 2-5s.
-- **CLI path:** Defaults to `/opt/homebrew/bin/claude`. Override with `CLAUDE_CLI_PATH`.
+- **CLI path:** Looked up in `/opt/homebrew/bin`, `~/.local/bin`, `/usr/local/bin`, then `PATH`. Override with `CLAUDE_CLI_PATH`.
 
 ### Docker Behavior
 

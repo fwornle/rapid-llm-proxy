@@ -34,6 +34,7 @@ import { execFile, execSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolveClaudeCli } from './claude-cli-path.cjs';
 import { WorkerPool } from './worker-pool.mjs';
 // Routing lives in config/llm-routing.yaml + config/llm-fallback.yaml. This
 // module reads and validates them; nothing in this file decides where a call
@@ -1041,7 +1042,7 @@ function getCopilotCredentials() {
 
 // --- Claude CLI Configuration ---
 
-const CLAUDE_CLI = process.env.CLAUDE_CLI_PATH || '/opt/homebrew/bin/claude';
+const CLAUDE_CLI = resolveClaudeCli();
 
 /**
  * Build a clean env for the claude CLI subprocess.

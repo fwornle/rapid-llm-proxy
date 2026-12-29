@@ -19,6 +19,7 @@
 
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { resolveClaudeCli } from '../../proxy-bridge/claude-cli-path.cjs';
 import { BaseProvider } from './base-provider.js';
 import type { LLMCompletionRequest, LLMCompletionResult, ProviderConfig, ProviderName, LLMMessage } from '../types.js';
 
@@ -31,8 +32,8 @@ const MODEL_MAP: Record<string, string> = {
   'opus': 'opus',
 };
 
-/** Default CLI path */
-const CLAUDE_CLI = process.env.CLAUDE_CLI_PATH || '/opt/homebrew/bin/claude';
+/** CLI path */
+const CLAUDE_CLI = resolveClaudeCli();
 
 interface ClaudeJsonOutput {
   type: string;
