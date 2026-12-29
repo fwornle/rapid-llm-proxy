@@ -272,7 +272,7 @@ Network mode is detected once at startup and cached for 5 minutes — see [netwo
 - **Tier 2 (overflow):** spawns `claude -p -- <prompt> --output-format json --model <model> --tools "" --no-session-persistence` as a one-shot when workers are busy, the key is in crash-cooldown, or `LLM_PROXY_DISABLE_WORKER_POOL=1` (~10–14 s)
 - `--` terminator means prompts starting with `-` no longer crash the CLI
 - `ANTHROPIC_API_KEY` is removed from subprocess env so the CLI uses the OAuth subscription
-- CLI path: `CLAUDE_CLI_PATH` env var or `/opt/homebrew/bin/claude`
+- CLI path: `CLAUDE_CLI_PATH` env var, else looked up in `/opt/homebrew/bin`, `~/.local/bin`, `/usr/local/bin`, then `PATH`
 - 10 MB max buffer for large responses (overflow path)
 - Reaped by `reqAbort.abort()` when the HTTP client disconnects (worker pool cancellation for Tier 1, child kill for Tier 2)
 - See [architecture.md](architecture.md#claude-cli-worker-pool) for lifecycle and tuning env vars

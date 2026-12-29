@@ -38,10 +38,12 @@ import { spawn as defaultSpawn, execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 
+import { resolveClaudeCli } from './claude-cli-path.cjs';
+
 // --- Claude CLI config (mirrors server.mjs:395, 401-406) ---
 // Re-declared here so the worker module is self-contained; the parent (server.mjs)
 // may inject its own copies via the `deps` constructor seam for testability.
-const CLAUDE_CLI = process.env.CLAUDE_CLI_PATH || '/opt/homebrew/bin/claude';
+const CLAUDE_CLI = resolveClaudeCli();
 
 // GUARD-02 (CLI version pinning / D-01..D-04): a best-effort SYNCHRONOUS probe of
 // the resolved `claude` CLI version. Wrapped so ANY failure (missing binary,
